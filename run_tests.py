@@ -12,110 +12,120 @@ from asali.utils.cantera_file_converter import CanteraFileConverter
 from termcolor import colored
 
 import argparse
+import sys
 
 
 def unit_converter():
     """
     Run unit test for UnitConverter
-    :return:
+    :return: Number of failed checks
     """
     uc = UnitConverter()
     ut = BasicUnitTest(uc, "utils.json")
     ut.check_all()
     print(" ")
+    return ut.failures
 
 
 def cantera_file_converter():
     """
     Run unit test for CanteraFileConverter
-    :return:
+    :return: Number of failed checks
     """
     cfc = CanteraFileConverter()
     ut = BasicUnitTest(cfc, "utils.json")
     ut.check_all()
     print(" ")
+    return ut.failures
 
 
 def input_parser():
     """
     Run unit test for InputParser
-    :return:
+    :return: Number of failed checks
     """
     ip = InputParser()
     ut = BasicUnitTest(ip, "utils.json")
     ut.check_all()
     print(" ")
+    return ut.failures
 
 
 def batch_reactor(is_local):
     """
     Run unit test for BatchReactor
     :param is_local: Bool that shows if the test is performed locally or not
-    :return:
+    :return: Number of failed checks
     """
     br = BatchReactor('tests/H2-O2-Rh.yaml', 'gas', 'Rh_surface')
     ut = ReactorUnitTest(br, "reactors.json", is_local)
     ut.check_all()
     print(" ")
+    return ut.failures
 
 
 def cstr_reactor(is_local):
     """
     Run unit test for CstrReactor
     :param is_local: Bool that shows if the test is performed locally or not
-    :return:
+    :return: Number of failed checks
     """
     cr = CstrReactor('tests/H2-O2-Rh.yaml', 'gas', 'Rh_surface')
     ut = ReactorUnitTest(cr, "reactors.json", is_local)
     ut.check_all()
     print(" ")
+    return ut.failures
 
 
 def steady_state_pseudohomogeneous_reactor(is_local):
     """
     Run unit test for SteadyStatePseudoHomogeneous1DReactor
     :param is_local: Bool that shows if the test is performed locally or not
-    :return:
+    :return: Number of failed checks
     """
     pfr = SteadyStatePseudoHomogeneous1DReactor('tests/H2-O2-Rh.yaml', 'gas', 'Rh_surface')
     ut = ReactorUnitTest(pfr, "reactors.json", is_local)
     ut.check_all()
     print(" ")
+    return ut.failures
 
 
 def transient_pseudohomogeneous_reactor(is_local):
     """
     Run unit test for TransientPseudoHomogeneous1DReactor
     :param is_local: Bool that shows if the test is performed locally or not
-    :return:
+    :return: Number of failed checks
     """
     pfr = TransientPseudoHomogeneous1DReactor('tests/H2-O2-Rh.yaml', 'gas', 'Rh_surface')
     ut = ReactorUnitTest(pfr, "reactors.json", is_local)
     ut.check_all()
     print(" ")
+    return ut.failures
 
 
 def steady_state_heterogeneous_reactor(is_local):
     """
     Run unit test for SteadyStateHeterogeneous1DReactor
     :param is_local: Bool that shows if the test is performed locally or not
-    :return:
+    :return: Number of failed checks
     """
     pfr = SteadyStateHeterogeneous1DReactor('tests/H2-O2-Rh.yaml', 'gas', 'Rh_surface')
     ut = ReactorUnitTest(pfr, "reactors.json", is_local)
     ut.check_all()
     print(" ")
+    return ut.failures
 
 def transient_heterogeneous_reactor(is_local):
     """
     Run unit test for TransientHeterogeneous1DReactor
     :param is_local: Bool that shows if the test is performed locally or not
-    :return:
+    :return: Number of failed checks
     """
     pfr = TransientHeterogeneous1DReactor('tests/H2-O2-Rh.yaml', 'gas', 'Rh_surface')
     ut = ReactorUnitTest(pfr, "reactors.json", is_local)
     ut.check_all()
     print(" ")
+    return ut.failures
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='')
@@ -128,33 +138,38 @@ if __name__ == "__main__":
     else:
         class_to_check = args.class_to_check.lower()
 
+    failures = 0
+
     if class_to_check == "all":
-        input_parser()
-        unit_converter()
-        cantera_file_converter()
-        batch_reactor(args.is_local)
-        cstr_reactor(args.is_local)
-        steady_state_pseudohomogeneous_reactor(args.is_local)
-        transient_pseudohomogeneous_reactor(args.is_local)
-        steady_state_heterogeneous_reactor(args.is_local)
-        transient_heterogeneous_reactor(args.is_local)
+        failures = input_parser()
+        failures += unit_converter()
+        failures += cantera_file_converter()
+        failures += batch_reactor(args.is_local)
+        failures += cstr_reactor(args.is_local)
+        failures += steady_state_pseudohomogeneous_reactor(args.is_local)
+        failures += transient_pseudohomogeneous_reactor(args.is_local)
+        failures += steady_state_heterogeneous_reactor(args.is_local)
+        failures += transient_heterogeneous_reactor(args.is_local)
     elif class_to_check == "unitconverter":
-        unit_converter()
+        failures = unit_converter()
     elif class_to_check == "batchreactor":
-        batch_reactor(args.is_local)
+        failures = batch_reactor(args.is_local)
     elif class_to_check == "cstrreactor":
-        cstr_reactor(args.is_local)
+        failures = cstr_reactor(args.is_local)
     elif class_to_check == "steadystatepseudohomogeneous1dreactor":
-        steady_state_pseudohomogeneous_reactor(args.is_local)
+        failures = steady_state_pseudohomogeneous_reactor(args.is_local)
     elif class_to_check == "transientpseudohomogeneous1dreactor":
-        transient_pseudohomogeneous_reactor(args.is_local)
+        failures = transient_pseudohomogeneous_reactor(args.is_local)
     elif class_to_check == "steadystateheterogeneous1dreactor":
-        steady_state_heterogeneous_reactor(args.is_local)
+        failures = steady_state_heterogeneous_reactor(args.is_local)
     elif class_to_check == "transientheterogeneous1dreactor":
-        transient_heterogeneous_reactor(args.is_local)
+        failures = transient_heterogeneous_reactor(args.is_local)
     elif class_to_check == "canterafileconverter":
-        cantera_file_converter()
+        failures = cantera_file_converter()
     elif class_to_check == "inputparser":
-        input_parser()
+        failures = input_parser()
     else:
         print(colored("ASALI::ERROR::UNKNOWN CLASS", "red"))
+
+    if failures > 0:
+        sys.exit(1)

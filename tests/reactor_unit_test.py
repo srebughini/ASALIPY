@@ -85,5 +85,6 @@ class ReactorUnitTest(BasicUnitTest):
             else:
                 self._print_on_screen("example", "ASALI::ERROR", "red")
                 self._print_comparison_on_screen(outputs, results, "array")
+                self.failures += 1
         else:
             self._print_on_screen("example", "ASALI::WARNING::NOT PERFORMED", "yellow")

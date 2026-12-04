@@ -23,6 +23,7 @@ class BasicUnitTest:
         self.cls = cls
         self.setting_dict = solution_dict[cls.__class__.__name__]
         self.function_to_check = self.setting_dict.keys()
+        self.failures = 0
         self.keys_to_ignore_for_yaml = ["cantera-version", "description", "generator", "input-files", "date"]
 
     @staticmethod
@@ -231,6 +232,7 @@ class BasicUnitTest:
         else:
             self._print_on_screen(f, "ASALI::ERROR", "red")
             self._print_comparison_on_screen(outputs, results, results_format)
+            self.failures += 1
 
     def check_function_from_string(self, f_as_string):
         """

@@ -30,6 +30,8 @@ python run_tests.py --class BatchReactor              # one class
 python run_tests.py --class BatchReactor --local      # see below
 ```
 
+Every check prints `OK` or `ASALI::ERROR`, and the run does not stop at the first failure. When it ends, `run_tests.py` exits with a non-zero status if at least one check failed, and with `0` if all checks passed. A skipped example (`ASALI::WARNING::NOT PERFORMED`) is not a failure. Check the status with `echo $?` (`echo %ERRORLEVEL%` on Windows `cmd`).
+
 ## Check the documentation
 
 If you change `README.md` or `EXAMPLES.md`, check that the links to the examples point to existing files. From the repository root:
